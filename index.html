@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeepSeek vs. Llama Hackathon Results</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 50px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header .subtitle {
+            font-size: 24px;
+            font-weight: 300;
+            opacity: 0.95;
+            margin-bottom: 10px;
+        }
+
+        .header .tagline {
+            font-size: 18px;
+            font-weight: 400;
+            opacity: 0.85;
+            font-style: italic;
+            margin-top: 20px;
+        }
+
+        .content {
+            padding: 50px;
+        }
+
+        .project-card {
+            margin-bottom: 50px;
+            border-left: 6px solid;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .project-card.winner {
+            border-color: #FFD700;
+        }
+
+        .project-card.runner-up {
+            border-color: #C0C0C0;
+        }
+
+        .project-card.second-runner-up {
+            border-color: #CD7F32;
+        }
+
+        .position-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        .winner .position-badge {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: #fff;
+        }
+
+        .runner-up .position-badge {
+            background: linear-gradient(135deg, #C0C0C0, #808080);
+            color: #fff;
+        }
+
+        .second-runner-up .position-badge {
+            background: linear-gradient(135deg, #CD7F32, #8B4513);
+            color: #fff;
+        }
+
+        .project-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 10px;
+        }
+
+        .project-meta {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            font-size: 14px;
+            color: #718096;
+        }
+
+        .meta-item strong {
+            color: #4a5568;
+            margin-right: 5px;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #667eea;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        .problem-text, .solution-text {
+            font-size: 15px;
+            color: #4a5568;
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+
+        .team-members {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .team-member {
+            background: #f7fafc;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #2d3748;
+            border: 2px solid #e2e8f0;
+        }
+
+        .project-link {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: transform 0.2s;
+            font-size: 14px;
+        }
+
+        .project-link:hover {
+            transform: translateY(-2px);
+        }
+
+        .footer {
+            background: #f7fafc;
+            padding: 30px 50px;
+            text-align: center;
+            color: #718096;
+            font-size: 14px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .footer strong {
+            color: #667eea;
+            font-weight: 700;
+        }
+
+        .divider {
+            height: 2px;
+            background: linear-gradient(to right, transparent, #e2e8f0, transparent);
+            margin: 40px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>DeepSeek vs. Llama</h1>
+            <div class="subtitle">"Kill The Cloud" Challenge</div>
+            <div class="tagline">Celebrating On-Device AI Innovation</div>
+        </div>
+
+        <div class="content">
+            <!-- Winner -->
+            <div class="project-card winner">
+                <div class="position-badge">🏆 Winner</div>
+                <h2 class="project-title">OrbitMind</h2>
+                <div class="project-meta">
+                    <div class="meta-item"><strong>Team:</strong> ClauseZero</div>
+                    <div class="meta-item"><strong>Platform:</strong> Unstop</div>
+                </div>
+
+                <div class="section-title">Problem Statement</div>
+                <p class="problem-text">
+                    Autonomous navigation around non-cooperative Resident Space Objects (RSOs) is critical for future in-orbit servicing and space logistics missions, including refueling and active debris removal. These missions require a servicer spacecraft to operate at close proximity to targets that provide no cooperative aids, making the task inherently risky.
+                </p>
+
+                <div class="section-title">Solution</div>
+                <p class="solution-text">
+                    OrbitMind is an on-device autonomous navigation and docking system designed for safe interaction with non-cooperative RSOs. The system enables real-time pose estimation, navigation, and safety monitoring using only onboard sensors and computation with zero cloud reliance. Built with LLaMA for on-device intelligence, it provides lightweight, efficient reasoning optimized for spacecraft constraints with deterministic, fast inference critical for safety-critical control loops.
+                </p>
+
+                <div class="section-title">Team Members</div>
+                <div class="team-members">
+                    <div class="team-member">Raghav Madan</div>
+                    <div class="team-member">Rishet Mehra</div>
+                </div>
+
+                <a href="https://drive.google.com/file/d/1fRhZNXZNBGmAtY2IrgAgioO2weHqpQ4E/view?usp=sharing" class="project-link" target="_blank">View Project →</a>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- Runner-Up -->
+            <div class="project-card runner-up">
+                <div class="position-badge">🥈 Runner-Up</div>
+                <h2 class="project-title">Beli</h2>
+                <div class="project-meta">
+                    <div class="meta-item"><strong>Team:</strong> Team Beli</div>
+                    <div class="meta-item"><strong>Platform:</strong> Devpost</div>
+                </div>
+
+                <div class="section-title">Problem Statement</div>
+                <p class="problem-text">
+                    In 2024, fraud shifted from hacking systems to hacking people. AI-generated voices and high-pressure tactics exploit human trust during phone calls that feel completely real. Cloud-based defenses introduce delays and privacy concerns that make real-time protection ineffective in moments of panic.
+                </p>
+
+                <div class="section-title">Solution</div>
+                <p class="solution-text">
+                    Beli (meaning "friend" in Punjabi) is an on-device firewall for human conversations. It runs silently during calls, analyzing speech locally to detect psychological manipulation patterns like false urgency, authority impersonation, and payment redirection requests. Using a dual-engine edge AI pipeline with on-device speech-to-text and reasoning models, Beli delivers discreet haptic vibration alerts without the caller knowing—all without internet, cloud, or data leaving the device.
+                </p>
+
+                <div class="section-title">Team Members</div>
+                <div class="team-members">
+                    <div class="team-member">Aryan Saxena</div>
+                </div>
+
+                <a href="https://deepseek.devpost.com/submissions/920193-beli/file_downloads/114091" class="project-link" target="_blank">View Project →</a>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- Second Runner-Up -->
+            <div class="project-card second-runner-up">
+                <div class="position-badge">🥉 Second Runner-Up</div>
+                <h2 class="project-title">SilentWitness</h2>
+                <div class="project-meta">
+                    <div class="meta-item"><strong>Team:</strong> SilentWitness</div>
+                    <div class="meta-item"><strong>Platform:</strong> Devpost</div>
+                </div>
+
+                <div class="section-title">Problem Statement</div>
+                <p class="problem-text">
+                    Collecting evidence in abuse situations is often more dangerous than the abuse itself. Cloud-based apps leave traces that can be monitored or weaponized by abusers. In many situations, internet access is unreliable or controlled, making cloud-dependent solutions inadequate for those who need protection most.
+                </p>
+
+                <div class="section-title">Solution</div>
+                <p class="solution-text">
+                    SilentWitness is a covert, offline mobile AI disguised as a calculator app that discreetly documents abusive or threatening situations. Running 100% on-device with no internet access, it detects threat escalation and emotional distress, generates timestamped legally-structured evidence summaries, and stores everything in an encrypted local vault. Built with the RunAnywhere SDK, quantized Whisper for speech-to-text, and DeepSeek R1 for threat reasoning, it includes panic-wipe and decoy modes for maximum user safety.
+                </p>
+
+                <div class="section-title">Team Members</div>
+                <div class="team-members">
+                    <div class="team-member">Vijayalakshmi S</div>
+                </div>
+
+                <a href="https://deepseek.devpost.com/submissions/888667-silentwitness/file_downloads/111732" class="project-link" target="_blank">View Project →</a>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p><strong>Congratulations to all winners!</strong></p>
+            <p style="margin-top: 10px;">These projects showcase the incredible potential of on-device AI to solve real-world problems while prioritizing privacy, security, and autonomy.</p>
+        </div>
+    </div>
+</body>
+</html>
